@@ -44,6 +44,7 @@ Steg 00–09 är genomförda och ligger i `arkiv/`. Steg 10 är avstyrt och ligg
 | `arkiv/08-iso-varianter.md` | Tre ISO-varianter som går att bränna med Etcher |
 | `arkiv/09-oden-utseende.md` | Startmeny, uppstartsbild och bakgrund med ODEN-styling |
 | `arkiv/10-oberoende-bygge.md` (avstyrt) | Bygge utan vår infrastruktur: inga egna adresser i git, indata låsta efter innehåll |
+| `11-fynd-fran-provstart.md` | Fynd från provstart: verifiera, posta issues, småfixar |
 
 Aktuell status: se `docs/STATUS.md`.
 
