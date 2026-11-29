@@ -2,30 +2,30 @@
   "isos": [
     {
       "variant": "karta",
-      "version": "8426e40",
-      "file": "oden-karta-8426e40.iso",
-      "published": "2026-11-27",
-      "url": "https://publik.hv-sog.se/oden/8426e40/oden-karta-8426e40.iso",
+      "version": "136ef22",
+      "file": "oden-karta-136ef22.iso",
+      "published": "2026-11-29",
+      "url": "https://publik.hv-sog.se/oden/136ef22/oden-karta-136ef22.iso",
       "bytes": 5666242560,
-      "sha256": "06780dcdbfd13e25e36e237c453908d7f0166b2eece614540a515c204d2854f2"
+      "sha256": "559c81da15989c300da91b9ccea5ed1d3a270e4060cccc792f1910c05c3afa0e"
     },
     {
       "variant": "karta-ai",
-      "version": "8426e40",
-      "file": "oden-karta-ai-8426e40.iso",
-      "published": "2026-11-27",
-      "url": "https://publik.hv-sog.se/oden/8426e40/oden-karta-ai-8426e40.iso",
+      "version": "136ef22",
+      "file": "oden-karta-ai-136ef22.iso",
+      "published": "2026-11-29",
+      "url": "https://publik.hv-sog.se/oden/136ef22/oden-karta-ai-136ef22.iso",
       "bytes": 14228324352,
-      "sha256": "a9a5cd5ea94487f6906917d08f860c54994135046e5eea7f6d9452c41ec96056"
+      "sha256": "639f3ee014bb826b96cf3758503bf50f3daf020daa8266157c0f84f9bc8bfeb2"
     },
     {
       "variant": "minimal",
-      "version": "8426e40",
-      "file": "oden-minimal-8426e40.iso",
-      "published": "2026-11-27",
-      "url": "https://publik.hv-sog.se/oden/8426e40/oden-minimal-8426e40.iso",
+      "version": "136ef22",
+      "file": "oden-minimal-136ef22.iso",
+      "published": "2026-11-29",
+      "url": "https://publik.hv-sog.se/oden/136ef22/oden-minimal-136ef22.iso",
       "bytes": 3751477248,
-      "sha256": "b8b5d0d1b3b0a9fc63d5dc58a080095253c070a96f729efe7bf2f2fafb86c93a"
+      "sha256": "87616bec4623a11af3c29b126e3f87c28b00a2ee2aeb2b4c170221d58796bfcf"
     }
   ]
 }

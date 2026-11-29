@@ -94,10 +94,10 @@ Att avgöra innan publicering (sett i stillbilder, 12 per film, inte i uppspelni
 
 - **B:** beskrivet i `docs/FELSOKNING.md` och `site/kom-igang.html`.
 - **C:** rättat i `78oden-desktop` (python3, bara oförändrade kopior av skel). Provat i lokalt byggd
-  ISO i QEMU: ODEN Admin, Skärmskala och Nödradering öppnas utan varning. Ingen ny ISO publicerad.
+  ISO i QEMU: ODEN Admin, Skärmskala och Nödradering öppnas utan varning. Publicerad i `136ef22`.
 - **Filmer:** 2–8 utlagda enligt tabellen. **9 väntar** på kartanropen och beslut om hänvisningen.
   Länkningen kräver omstart och urdragen sticka stänger av: båda verifierade och tillagda.
-- Kvar: ny version av film 4 och 5 från Joel när en ISO med rättningen är ute.
+- Kvar: ny version av film 4 och 5 från Joel (ISO med rättningen är ute).
 
 ## Senare, inte i denna omgång
 

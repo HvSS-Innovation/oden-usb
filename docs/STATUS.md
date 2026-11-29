@@ -1,6 +1,6 @@
 # Status: ODEN-stick
 
-Uppdaterad 2026-11-27. Allt ligger på `main` (grenen `feature/stick-bygge` är sammanslagen). Vad som hämtas in och varifrån: se [`KALLOR.md`](KALLOR.md).
+Uppdaterad 2026-11-29. Allt ligger på `main` (grenen `feature/stick-bygge` är sammanslagen). Vad som hämtas in och varifrån: se [`KALLOR.md`](KALLOR.md).
 
 ## Läge i korthet
 - Bygg-pipelinen är klar: artefakterna är låsta, Oden för Linux byggs i en Debian 13-container och bilden byggs med live-build (Debian 13, XFCE).
@@ -8,10 +8,10 @@ Uppdaterad 2026-11-27. Allt ligger på `main` (grenen `feature/stick-bygge` är 
   Resultaten är inte dokumenterade i detalj; maskinvarumatrisen (`HW-MATRIS.md`) är ännu tom.
 - Kartan är klar: rasterkartan `sverige-raster-20261120.pmtiles` (zoom 0–14, 1 914 774 924 byte, OSM 2026-11-20) är renderad och uppladdad till R2 (`oden/maps/`). Adress: <https://publik.hv-sog.se/oden/maps/sverige-raster-20261120.pmtiles> (sätts som `ODEN_MAPS_URL` i `.env`). Lokalt och på ISO:n heter filen `sverige.pmtiles` (Map View och kartservern förutsätter namnet).
   `MAP_MAXZOOM=14` i `build/map.conf`.
-- ISO-varianterna är publicerade 2026-11-27 på `https://publik.hv-sog.se/oden/8426e40/` (alla tre byggda från committen 8426e40 med `build.sh`). Den förra omgången (4bcf96a) är raderad från R2. **Inte provstartade**, varken i VM eller på riktig maskin. Nytt jämfört med 4bcf96a: ODEN visas i stället för "Debian Live user", och bygget går på en dator med äldre NVIDIA-kort. Debian-paketen är hämtade på nytt (se `SBOM.txt`). Övrigt innehåll: Oden 4.3.0 (onedir), `wpasupplicant`, `oden-wifi`, sparade wifi-nät, skrivare (CUPS), skärmlås, avstängning när stickan dras ur, RAM-förladdning, egna ikoner, batteriplugin och skärmskala. SHA256 kontrollerad mot publika adressen.
-  - **karta**: `oden-karta-8426e40.iso`, 5 666 242 560 byte, SHA256 `06780dcd…54f2`.
-  - **minimal**: `oden-minimal-8426e40.iso`, 3 751 477 248 byte, SHA256 `b8b5d0d1…c93a`. Hämtar kartan vid första start från adressen i `assets.lock` i ISO-filen.
-  - **karta-ai**: `oden-karta-ai-8426e40.iso`, 14 228 324 352 byte, SHA256 `a9a5cd5e…6056`.
+- ISO-varianterna är publicerade 2026-11-29 på `https://publik.hv-sog.se/oden/136ef22/` (alla tre byggda från committen 136ef22 med `build.sh`). Den förra omgången (8426e40) ligger kvar i R2. Nytt jämfört med 8426e40: skrivbordsikonerna är märkta som betrodda (ingen varning om "Otillförlitlig programstartare"). Debian-paketen är hämtade på nytt (se `SBOM.txt`). `karta` är provstartad i QEMU (första start, upplåsning, kartan, ODEN Admin utan varning); `minimal` och `karta-ai` är inte provstartade, och ingen variant på riktig maskin. Mot den publika adressen är SHA256 kontrollerad för `karta`; för `minimal` och `karta-ai` bara filstorleken.
+  - **karta**: `oden-karta-136ef22.iso`, 5 666 242 560 byte, SHA256 `559c81da…fa0e`.
+  - **minimal**: `oden-minimal-136ef22.iso`, 3 751 477 248 byte, SHA256 `87616bec…bfcf`. Hämtar kartan vid första start från adressen i `assets.lock` i ISO-filen.
+  - **karta-ai**: `oden-karta-ai-136ef22.iso`, 14 228 324 352 byte, SHA256 `639f3ee0…feb2`.
 - Sajten (GitHub Pages, https://hvss-innovation.github.io/oden-usb/) publiceras från `site/` vid push till `main`. Pages-jobbet kan ibland falla på ett tillfälligt artefaktfel; kör då om jobbet.
 
 ## Per steg (se `plan/arkiv/`)
@@ -31,7 +31,7 @@ Uppdaterad 2026-11-27. Allt ligger på `main` (grenen `feature/stick-bygge` är 
 ## Artefakter (`build/artifacts.lock`)
 | Artefakt | Version | Status |
 |---|---|---|
-| Oden (byggd, onedir) | 4.3.0, commit cfc6b4a6 (publicerad i 8426e40) | Byggd lokalt, ej bit-för-bit reproducerbar (pip `>=`) |
+| Oden (byggd, onedir) | 4.3.0, commit cfc6b4a6 (publicerad i 136ef22) | Byggd lokalt, ej bit-för-bit reproducerbar (pip `>=`) |
 | signal-cli | 0.14.5 | Låst, inbyggd i Oden |
 | Temurin JRE | 25.0.5.1+2 | Låst, inbyggd i Oden |
 | ODEN-valv | 1.6.3 | Låst |
