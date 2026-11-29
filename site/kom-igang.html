@@ -25,6 +25,16 @@
 <h1>Kom igång</h1>
 <p class="lead">Så skaffar du en sticka och startar den första gången.</p>
 
+<ul>
+<li><a href="#branna">Skaffa och bränn stickan</a></li>
+<li><a href="#forsta-start">Första start</a></li>
+<li><a href="#signal">Koppla Signal och TAK</a></li>
+<li><a href="#daglig">Daglig användning</a></li>
+<li><a href="#arbeta">Arbeta i ODEN</a></li>
+<li><a href="#avsluta">Avsluta och byta stick</a></li>
+<li><a href="#felsokning">Felsökning</a></li>
+</ul>
+
 <h2>Det här behöver du</h2>
 <ul>
 <li>En USB-sticka (16 GB räcker för Minimal och Med karta, 32 GB eller mer rekommenderas; Med karta och AI kräver större, se nedan) och en dator med UEFI. 8 GB RAM räcker för grundsystemet, AI kräver 16 GB.</li>
@@ -32,7 +42,8 @@
 <li>Inget installeras på datorn. Stickan startar sitt eget system och rör inte datorns interna diskar.</li>
 </ul>
 
-<h2>Skaffa och bränn stickan</h2>
+<h2 id="branna">Skaffa och bränn stickan</h2>
+<p>Se filmen <a href="ladda-ner.html#sa-gor-du">Bränn en ODEN-sticka</a>.</p>
 <ol>
 <li><strong>Välj variant.</strong> Minimal hämtar kartorna från nätet en gång vid första start. Med karta har kartorna med och behöver inget nät. Med karta och AI har dessutom lokala AI-modeller, är störst (ca 13,2 GiB) och kräver en större sticka, minst 32 GB.</li>
 <li><strong>Kontrollera kontrollsumman</strong> (SHA256) mot den som står på nedladdningssidan: <code>sha256sum fil.iso</code> (Linux/macOS) eller <code>Get-FileHash fil.iso -Algorithm SHA256</code> (Windows). Stämmer den inte ska filen inte användas.</li>
@@ -40,7 +51,14 @@
 <li>Etcher skriver bara ISO-filen. Den krypterade lagringen skapas på det lediga utrymmet vid första start. Du behöver minst 8 GB ledigt utöver ISO-filen (och kartorna i Minimal). Är stickan för liten säger systemet det och sparar ingenting.</li>
 </ol>
 
-<h2>Första start</h2>
+<h2 id="forsta-start">Första start</h2>
+<figure class="film-block">
+<video class="film" controls preload="metadata" playsinline>
+<source src="film/3-forsta-start.mp4" type="video/mp4">
+<a href="film/3-forsta-start.mp4">Ladda ner filmen Första start (MP4)</a>
+</video>
+<figcaption>Film: Första start (2:02).</figcaption>
+</figure>
 <figure class="skarm"><img src="img/skarm/00-grub.webp" width="1440" height="900" loading="lazy" alt="Startmenyn med ODEN-logotypen och valen Starta ODEN, Starta ODEN (säkert läge) och Verktyg"><figcaption>Startmenyn.</figcaption></figure>
 <ol>
 <li>Sätt i stickan, starta datorn och välj USB i startmenyn (ofta F12, F10 eller Esc).</li>
@@ -49,6 +67,7 @@
 <li>Skapandet tar en stund och datorn startar sedan om. <strong>Håll ner Alt (Mac) eller tryck F12 (PC, ibland F2, F10, F11 eller Esc)</strong> tills startmenyn visas, och välj stickan igen (ofta "EFI Boot").</li>
 <li><strong>Bara Minimal:</strong> efter omstarten frågar ODEN om kartorna ska hämtas. Välj <em>Hämta nu</em> och låt datorn vara på och ansluten tills det är klart. Avbryts hämtningen fortsätter den där den slutade nästa gång du loggar in. Kartorna fungerar först när hämtningen är klar.</li>
 <li>Vid varje start frågar systemet efter lösenfrasen. Blir lagringen inte upplåst (fel lösenfras) frågar ODEN om du vill starta om och skriva lösenfrasen igen, eller radera lagringen och börja om med ny lösenfras. Oden och Obsidian startar inte förrän lagringen är upplåst.</li>
+<li><strong>Fel lösenfras:</strong> startskärmen frågar på engelska <code>Retry? [Y/n]</code>. Tryck <strong>Y</strong> för att försöka igen. Enter gör ingenting. Trycker du N startar systemet utan lagringen.</li>
 </ol>
 <figure class="skarm"><img src="img/skarm/01-losenfras.webp" width="1280" height="800" loading="lazy" alt="Dialogen ODEN: välj lösenfras"><figcaption>Första start: välj lösenfras.</figcaption></figure>
 <figure class="skarm"><img src="img/skarm/03-upprepa-losenfras.webp" width="1280" height="800" loading="lazy" alt="Dialogen ODEN: upprepa lösenfrasen"><figcaption>Upprepa lösenfrasen.</figcaption></figure>
@@ -56,16 +75,24 @@
 <figure class="skarm"><img src="img/skarm/02-skrivbord.webp" width="1280" height="800" loading="lazy" alt="ODEN-skrivbordet med ikonerna Hem, Skrivare, Filsystem, Obsidian, Papperskorg, Lås skärmen, Terminal, Oden, Nödradering, ODEN Admin, ODEN Wifi och Skärmskala"><figcaption>Skrivbordet. Starta Oden och Obsidian med ikonerna, och lås skärmen med hänglåset. Batterinivån syns uppe till höger på laptop.</figcaption></figure>
 <figure class="skarm"><img src="img/skarm/07-skarmlas.webp" width="1280" height="800" loading="lazy" alt="Låsskärmen med ODEN-logotypen och en ruta för lösenord"><figcaption>Låsskärmen. Den öppnas med lösenfrasen. Under <em>Lås skärmen</em> på skrivbordet väljer du också efter hur lång tid skärmen låses av sig själv.</figcaption></figure>
 
-<h2>Koppla Signal</h2>
+<h2 id="signal">Koppla Signal och TAK</h2>
+<figure class="film-block">
+<video class="film" controls preload="metadata" playsinline>
+<source src="film/4-signal-och-tak.mp4" type="video/mp4">
+<a href="film/4-signal-och-tak.mp4">Ladda ner filmen Koppla Signal och TAK (MP4)</a>
+</video>
+<figcaption>Film: Koppla Signal och TAK (1:34).</figcaption>
+</figure>
 <ol>
 <li>Anslut till wifi eller kabel (nätverksikonen uppe till höger).</li>
 <li>Öppna Oden-gränssnittet. Det startar i webbläsaren på <code>http://127.0.0.1:8080</code>.</li>
 <li>Följ länkningen och skanna QR-koden i Signal-appen på telefonen. Det kräver internet en gång.</li>
+<li>Starta om Oden efter länkningen. Först då tas meddelanden emot.</li>
 <li>Signal tar bort länkade enheter som varit inaktiva i cirka 30 dagar. Då måste stickan länkas om.</li>
 </ol>
 <figure class="skarm"><img src="img/skarm/06-oden-webbgranssnitt.webp" width="1280" height="800" loading="lazy" alt="Odens webbgränssnitt i webbläsaren med inställningar och logg"><figcaption>Odens webbgränssnitt på 127.0.0.1:8080.</figcaption></figure>
 
-<h2>Daglig användning</h2>
+<h2 id="daglig">Daglig användning</h2>
 <figure class="skarm"><img src="img/skarm/05-obsidian-karta.webp" width="1280" height="800" loading="lazy" alt="Obsidian med ODEN-valvet: kartan över Sverige, grafvy, ODEN-panelen och ODEN Chat"><figcaption>Obsidian med ODEN-valvet och den lokala kartan.</figcaption></figure>
 <ul>
 <li>Obsidian öppnar ODEN-valvet automatiskt. Kartan visas utan internet (i Minimal först när kartorna har hämtats).</li>
@@ -76,8 +103,39 @@
 <li><strong>Pekplatta:</strong> rulla med två fingrar (naturlig riktning som på Mac), knacka för klick, två fingrar för högerklick, tre för mittenklick.</li>
 </ul>
 
-<h2>Avsluta och byta stick</h2>
+<h2 id="arbeta">Arbeta i ODEN</h2>
+<figure class="film-block">
+<video class="film" controls preload="metadata" playsinline>
+<source src="film/6-forsta-stegen-i-oden.mp4" type="video/mp4">
+<a href="film/6-forsta-stegen-i-oden.mp4">Ladda ner filmen Första stegen i ODEN (MP4)</a>
+</video>
+<figcaption>Film: Första stegen i ODEN (0:58).</figcaption>
+</figure>
+<figure class="film-block">
+<video class="film" controls preload="metadata" playsinline>
+<source src="film/8-larm-och-granskning.mp4" type="video/mp4">
+<a href="film/8-larm-och-granskning.mp4">Ladda ner filmen Larm och granskning (MP4)</a>
+</video>
+<figcaption>Film: Larm och granskning (1:05).</figcaption>
+</figure>
+<figure class="film-block">
+<video class="film" controls preload="metadata" playsinline>
+<source src="film/7-genomfor-analys.mp4" type="video/mp4">
+<a href="film/7-genomfor-analys.mp4">Ladda ner filmen Genomför analys (MP4)</a>
+</video>
+<figcaption>Film: Genomför analys (0:48).</figcaption>
+</figure>
+
+<h2 id="avsluta">Avsluta och byta stick</h2>
+<figure class="film-block">
+<video class="film" controls preload="metadata" playsinline>
+<source src="film/5-skota-stickan.mp4" type="video/mp4">
+<a href="film/5-skota-stickan.mp4">Ladda ner filmen Sköta stickan (MP4)</a>
+</video>
+<figcaption>Film: Sköta stickan (1:28).</figcaption>
+</figure>
 <p>Stäng av datorn via menyn och dra ur stickan först när datorn är avstängd.</p>
+<p>Dras stickan ur medan datorn är igång <strong>stängs datorn av direkt</strong>. De sista sekundernas arbete kan saknas.</p>
 <p>Stickor uppdateras inte: ny version betyder ny stick. Kopiera först ut det du vill behålla (valv, <code>~/.oden</code>) till ett annat USB-minne och länka Signal på nytt på den nya stickan.</p>
 
 <h2>Nödradering</h2>
@@ -89,13 +147,14 @@
 <li><strong>Skyddas inte:</strong> en manipulerad dator (till exempel en keylogger i firmware) eller en stick som tas medan den är igång.</li>
 </ul>
 
-<h2>Felsökning</h2>
+<h2 id="felsokning">Felsökning</h2>
 <p>Ikonen <em>ODEN Admin</em> på skrivbordet (eller <code>oden-admin</code> i en terminal) öppnar en meny för nätverk, tjänster, versioner och maskinvara. <em>Spara felsökningsrapport</em> samlar allt i en fil du kan skicka vidare.</p>
 <table>
 <tr><th>Symptom</th><th>Åtgärd</th></tr>
 <tr><td>Stickan syns inte i startmenyn</td><td>Aktivera UEFI-boot från USB och prova en annan USB-port.</td></tr>
 <tr><td>Startar inte med Secure Boot på</td><td>Stickan använder Debians signerade shim/grub. Prova med Secure Boot av för att utesluta det.</td></tr>
 <tr><td>Enkel grafik, AI långsam</td><td>NVIDIA-drivrutinen är osignerad och laddas inte med Secure Boot på. Stäng av Secure Boot för GPU-AI, annars körs AI på CPU.</td></tr>
+<tr><td><code>Retry? [Y/n]</code> i startskärmen</td><td>Fel lösenfras. Tryck <strong>Y</strong> och skriv den igen. Enter gör ingenting.</td></tr>
 <tr><td>"ODEN: lagringen är låst"</td><td>Fel lösenfras. Välj att starta om och skriva den igen. Är den glömd kan du radera lagringen och börja om; då försvinner sparade data.</td></tr>
 <tr><td>Lösenfrasen avvisas</td><td>Den innehåller å/ä/ö eller symboler. Använd a–z, 0–9 och mellanslag.</td></tr>
 <tr><td>"Ingen persistens … för lite ledigt utrymme"</td><td>Stickan har för lite plats kvar efter ISO-filen. Använd en större sticka.</td></tr>
