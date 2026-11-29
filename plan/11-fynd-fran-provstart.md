@@ -90,6 +90,15 @@ Att avgöra innan publicering (sett i stillbilder, 12 per film, inte i uppspelni
   kartanropen (se nedan) är kontrollerade och det är bestämt att sajten får hänvisas till.
 - **2** visar filstorlekar från nedladdningssidan (3,8 / 5,7 / 14,2 GB), som åldras vid ny ISO.
 
+### Resultat steg 3 och 4 (2026-11-29)
+
+- **B:** beskrivet i `docs/FELSOKNING.md` och `site/kom-igang.html`.
+- **C:** rättat i `78oden-desktop` (python3, bara oförändrade kopior av skel). Provat i lokalt byggd
+  ISO i QEMU: ODEN Admin, Skärmskala och Nödradering öppnas utan varning. Ingen ny ISO publicerad.
+- **Filmer:** 2–8 utlagda enligt tabellen. **9 väntar** på kartanropen och beslut om hänvisningen.
+  Länkningen kräver omstart och urdragen sticka stänger av: båda verifierade och tillagda.
+- Kvar: ny version av film 4 och 5 från Joel när en ISO med rättningen är ute.
+
 ## Senare, inte i denna omgång
 
 - **7srapport.com:** provet såg kartbilder hämtas från `tile.opentopomap.org` redan vid
