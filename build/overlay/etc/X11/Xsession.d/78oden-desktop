@@ -7,6 +7,13 @@ if [ -d /etc/skel/Desktop ] && [ -n "$HOME" ]; then
     n=${f##*/}
     grep -qxF "$n" "$ODEN_SEEN" 2>/dev/null && continue
     [ -e "$HOME/Desktop/$n" ] || cp -p "$f" "$HOME/Desktop/$n" 2>/dev/null
+    # Märk genvägen som betrodd för xfdesktop, annars varnar XFCE vid första dubbelklicket. Bara oförändrade kopior av våra egna
+    # (på en ny sticka har skel redan kopierats när skriptet körs). gio-kommandot finns inte i bilden, därav python3.
+    cmp -s "$f" "$HOME/Desktop/$n" && python3 -I -c 'import sys, hashlib
+from gi.repository import Gio
+p = sys.argv[1]
+with open(p, "rb") as fh: h = hashlib.sha256(fh.read()).hexdigest()
+Gio.File.new_for_path(p).set_attribute_string("metadata::xfce-exe-checksum", h, Gio.FileQueryInfoFlags.NONE, None)' "$HOME/Desktop/$n" 2>/dev/null
     echo "$n" >> "$ODEN_SEEN"
   done
 fi

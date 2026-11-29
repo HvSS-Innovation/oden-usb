@@ -154,6 +154,15 @@ lk pam-unconfigured && ! printf 'gott losen\0' | lk pam-check && ok "oden-lock: 
 touch "$LUKSFLAG"
 ! lk pam-unconfigured && printf 'gott losen\0' | lk pam-check && ! printf 'live\0' | lk pam-check && ! printf '\0' | lk pam-check && ok "oden-lock: med krypterad lagring: bara lösenfrasen öppnar" || bad "oden-lock: med lagring"
 rc=0; lk okand >/dev/null 2>&1 || rc=$?; [[ $rc -eq 2 ]] && ok "oden-lock: okänt kommando ger 2" || bad "oden-lock: okänt kommando"
+# 78oden-desktop: oförändrade genvägar märks som betrodda, ändrade lämnas
+mkdir -p "$t/tr/skel/Desktop" "$t/tr/home/Desktop" "$t/tr/bin"
+echo a > "$t/tr/skel/Desktop/a.desktop"; echo b > "$t/tr/skel/Desktop/b.desktop"
+echo a > "$t/tr/home/Desktop/a.desktop"; echo egen > "$t/tr/home/Desktop/b.desktop"
+printf '#!/bin/sh\nfor a; do l=$a; done; echo "${l##*/}" >> "%s"\n' "$t/tr/marked" > "$t/tr/bin/python3"; chmod +x "$t/tr/bin/python3"
+sed "s#/etc/skel#$t/tr/skel#g" overlay/etc/X11/Xsession.d/78oden-desktop > "$t/tr/78d"
+HOME="$t/tr/home" PATH="$t/tr/bin:$PATH" sh "$t/tr/78d"
+[[ "$(cat "$t/tr/marked" 2>/dev/null)" == a.desktop ]] && ok "78oden-desktop: bara oförändrad genväg märks betrodd" || bad "78oden-desktop: märkning"
+
 # oden-hidpi: valet från oden-scale minns; 78oden-desktop: nya genvägar kommer, borttagna återuppstår inte
 hs="$t/hidpi"; mkdir -p "$hs"; export ODEN_SCALEFILE="$hs/scale"
 overlay/usr/local/bin/oden-hidpi save 1; [[ "$(ODEN_CMDLINE=/dev/null overlay/usr/local/bin/oden-hidpi scale)" == 1 ]] && overlay/usr/local/bin/oden-hidpi save 2 && [[ "$(ODEN_CMDLINE=/dev/null overlay/usr/local/bin/oden-hidpi scale)" == 2 ]] && overlay/usr/local/bin/oden-hidpi save auto && [[ ! -e "$hs/scale" ]] && ok "oden-hidpi: sparat skalval kvarstår, auto tar bort det" || bad "oden-hidpi: save"
