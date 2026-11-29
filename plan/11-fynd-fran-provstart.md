@@ -38,6 +38,12 @@ verifierat. "Sett i provet, inte återskapat" skrivs ut. UTKAST-rader och lokala
 
 Utan utkast, noteras bara: Firefox visar "Restore Session" efter att stickan dragits ur under gång.
 
+### Resultat steg 2 (2026-11-29)
+
+A–D återskapade i QEMU med `karta` `8426e40`. Postade som [oden#308](https://github.com/NicklasAndersson/oden/issues/308) (A) och oden-usb [#1](https://github.com/HvSS-Innovation/oden-usb/issues/1) (B), [#2](https://github.com/HvSS-Innovation/oden-usb/issues/2) (C), [#3](https://github.com/HvSS-Innovation/oden-usb/issues/3) (D); texterna finns i `11-issues/`.
+**Rättelse till C:** `gio` finns inte på stickan. Python med `gi.repository.Gio` fungerade i en
+körande session; det ersätter `gio set` i steg 3.
+
 ## Steg 3 – Småfixar (bara det som verifierats i steg 2)
 
 - **B:** beskriv i `docs/FELSOKNING.md` och `site/kom-igang.html` att man trycker **Y** för att
@@ -47,6 +53,42 @@ Utan utkast, noteras bara: Firefox visar "Restore Session" efter att stickan dra
   Obs: skriptet hoppar över redan erbjudna genvägar, så befintliga stickor får inte fixen
   (nya stickor räcker, stickor uppdateras inte). Klar först när den provats i en byggd ISO.
 - **D:** ingen fix förrän felet är återskapat.
+
+## Steg 4 – Placera filmerna på webbplatsen (förslag)
+
+Principen: varje film får **en** plats, vid den text där tittaren står när hen behöver den.
+Film 1 ligger redan på förstasidan och förblir den enda filmen där.
+
+| Film | Längd | Sida | Plats |
+|---|---|---|---|
+| `1-konceptet` | 0:34 | `index.html` | "Från observation till lägesbild" (finns redan) |
+| `2-brann-stickan` | 1:04 | `ladda-ner.html` | Överst under "Så gör du". `kom-igang.html`, "Skaffa och bränn stickan", länkar dit |
+| `3-forsta-start` | 2:02 | `kom-igang.html` | Överst under "Första start", före startmenybilden |
+| `4-signal-och-tak` | 1:34 | `kom-igang.html` | Överst under "Koppla Signal"; rubriken blir "Koppla Signal och TAK" |
+| `6-forsta-stegen-i-oden` | 0:58 | `kom-igang.html` | Ny rubrik "Arbeta i ODEN" efter "Daglig användning" |
+| `8-larm-och-granskning` | 1:05 | `kom-igang.html` | "Arbeta i ODEN", efter film 6 |
+| `7-genomfor-analys` | 0:48 | `kom-igang.html` | "Arbeta i ODEN", efter film 8 (först granska, sedan sammanfatta) |
+| `5-skota-stickan` | 1:28 | `kom-igang.html` | Överst under "Avsluta och byta stick" (täcker även lås, nödradering och felsökningsrapport) |
+| `9-skriv-en-7s-rapport` | 1:39 | `kom-igang.html` | Ny rubrik "Rapportera från mobilen" före "Arbeta i ODEN": annan målgrupp (den som observerar) |
+
+Genomförande:
+- Kopiera till `site/film/` med samma namn (identiskt innehåll lagras bara en gång i git).
+- Samma `<video class="film" controls preload="metadata" playsinline>` med reservlänk som film 1.
+  Rubrik eller bildtext med filmens titel och längd.
+- En kort innehållslista överst i `kom-igang.html`, eftersom sidan blir lång.
+- Ingen egen filmsida och inga filmer på stickan.
+
+Att avgöra innan publicering (sett i stillbilder, 12 per film, inte i uppspelning):
+- **4 och 5** visar varningen "Otillförlitlig programstartare" och ber tittaren godkänna den. Rättas
+  fynd C stämmer det inte längre för nya stickor. Publicera ändå (aktuell ISO beter sig så,
+  om C bekräftas) och be Joel om ny version när en ISO med rättningen är ute.
+- **4** säger att Oden börjar ta emot först efter omstart. `kom-igang.html` säger inget om det:
+  verifiera och lägg i så fall till i texten.
+- **5** säger att datorn stängs av när stickan dras ur. Det stämmer med `docs/ANVANDARGUIDE.md`
+  men saknas på webbplatsen: lägg till under "Avsluta och byta stick".
+- **9** visar `7srapport.com` och säger att rapporten stannar i telefonen. Vänta med den tills
+  kartanropen (se nedan) är kontrollerade och det är bestämt att sajten får hänvisas till.
+- **2** visar filstorlekar från nedladdningssidan (3,8 / 5,7 / 14,2 GB), som åldras vid ny ISO.
 
 ## Senare, inte i denna omgång
 
