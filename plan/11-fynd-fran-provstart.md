@@ -1,12 +1,12 @@
 # 11 – Fynd från provstart 2026-11-26 och instruktionsfilmer
 
-Underlaget är nio filmer och fyra issue-utkast, lokalt i `saker från joel/` (checkas inte in).
+Underlaget är nio filmer och fyra issue-utkast, i `saker från joel/`.
 Utkasten kan ha fel. **Inget postas eller rättas innan det är verifierat.**
 
 Provet gjordes på `oden-karta-4bcf96a.iso` i QEMU. Aktuell ISO är `8426e40`.
 Macen används inte för ISO-bygge: här görs kodläsning, provkörning görs på byggmaskinen.
 
-## Steg 1 – Ordna filmerna
+## Steg 1 – Ordna filmerna (klart)
 
 Döp om efter titeln i första bildrutan. Kontrollera med md5 att innehållet är oförändrat.
 
