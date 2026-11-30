@@ -54,6 +54,13 @@ körande session; det ersätter `gio set` i steg 3.
   (nya stickor räcker, stickor uppdateras inte). Klar först när den provats i en byggd ISO.
 - **D:** ingen fix förrän felet är återskapat.
 
+**Tillägg D (2026-11-30):** orsaken är xfwm4:s `placement_ratio` (förval 20): fönster som tar minst
+så många procent av skärmytan läggs i första lediga hörn i stället för mitt på. Dubbel skala gör
+dialogerna fyra gånger större i yta. Rättat med `placement_ratio=50` i
+`build/overlay/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml`. Provat i lokalt byggd `minimal`
+i QEMU (2560 × 1600, `oden.scale=2`): "välj lösenfras", "klart" och "lagringen är låst" centreras.
+Inte publicerat; inte provat på fysisk högupplöst skärm.
+
 ## Steg 4 – Placera filmerna på webbplatsen (förslag)
 
 Principen: varje film får **en** plats, vid den text där tittaren står när hen behöver den.

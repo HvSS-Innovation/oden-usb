@@ -67,6 +67,9 @@ echo "boot=live oden.scale=2 quiet" > "$t/cmdline"
 mkdir -p "$t/noxr"; for c in cat awk; do ln -s "$(command -v $c)" "$t/noxr/$c"; done
 PATH="$t/noxr" ODEN_SCALEFILE=/dev/null ODEN_CMDLINE=/dev/null "$hi" scale 2>/dev/null | grep -qx 1 && ok "hidpi: utan xrandr blir skala 1" || bad "hidpi: utan xrandr"
 
+# xfwm4: dialoger ska centreras även vid dubbel skala (förvalet placement_ratio=20 lade dem i hörnet)
+python3 -I -c 'import sys,xml.etree.ElementTree as E; sys.exit(0 if int(E.parse(sys.argv[1]).find(".//property[@name=\"placement_ratio\"]").get("value"))>=50 else 1)' overlay/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml && ok "xfwm4: placement_ratio minst 50" || bad "xfwm4: placement_ratio"
+
 # oden-keyboard: Mac-layout bara på Apple
 printf '#!/bin/sh\necho "$@" > "%s/xkb"\n' "$t" > "$t/fakexkb"; chmod +x "$t/fakexkb"
 echo "Apple Inc." > "$t/vend"; rm -f "$t/xkb"
